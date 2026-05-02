@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  name       String
+  baselineHr Int
+  events     Event[]
+  alerts     Alert[]
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  date        String
+  time        String
+  title       String
+  description String
+  severity    String
+}
+
+model Alert {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  type        String
+  description String
+  timestamp   String
+  level       String
+}
+
+model Hospital {
+  id       String   @id @default(uuid())
+  name     String
+  distance String
+  eta      String
+  tags     String[]
+}
